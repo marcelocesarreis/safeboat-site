@@ -56,7 +56,6 @@
     .lp-opcao b { display: block; font-size: 0.98rem; font-weight: 500; color: var(--tinta); grid-column: 1; grid-row: 1; margin: 0; align-self: center; }
     .lp-opcao small { font-size: 0.82rem; color: var(--cinza-texto); line-height: 1.55; display: block; grid-column: 1 / -1; }
     .lp-opcao .lp-preco { float: none; font-family: var(--fonte-titulo); color: var(--navy); font-size: 0.95rem; margin: 0; grid-column: 2; grid-row: 1; white-space: nowrap; text-align: right; align-self: center; }
-    .lp-opcao .bf-selo, .lp-opcao .bf-aviso-mensal { grid-column: 1 / -1; }
 
     .lp-add { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--linha); border-radius: 14px; padding: 16px 20px; margin-bottom: 14px; }
     .lp-add-info b { display: block; font-size: 0.95rem; font-weight: 500; color: var(--tinta); }
@@ -131,11 +130,6 @@
     }
     .lp-motorbox input:focus { outline: none; border-color: var(--navy); }
     .lp-motorbox small { display: block; margin-top: 8px; font-size: 0.78rem; color: var(--cinza-texto); }
-    /* Black Friday 2026 (22 a 30/11) — some sozinho depois do prazo */
-    .bf-faixa { background: #F5A11C; color: #0B1220; text-align: center; padding: 12px 18px; font-size: 0.92rem; line-height: 1.45; border-radius: 12px; margin: 0 auto 22px; max-width: 620px; }
-    .bf-faixa b { font-weight: 700; }
-    .bf-faixa a { color: inherit; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-    .bf-selo { display: block; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #FFF3DC; border: 1px solid #F5A11C; color: #0B1220; font-size: 0.82rem; font-weight: 600; }
     .lp-total s { opacity: .55; font-weight: 400; margin-right: 4px; }
     .lp-recom { display: none; margin-top: 6px; font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--navy); font-weight: 600; }
 
@@ -144,7 +138,6 @@
       .lp-form { grid-template-columns: 1fr; }
       .lp-fech-grade { grid-template-columns: 1fr; }
       .lp-add { flex-wrap: wrap; }
-      .bf-faixa { font-size: 0.86rem; padding: 10px 14px; }
       .lp-opcao { grid-template-columns: 1fr; }
       .lp-opcao .lp-preco { grid-column: 1; grid-row: 2; text-align: left; white-space: normal; margin: 2px 0 4px; }
       .lp-opcao b { grid-row: 1; }
@@ -161,14 +154,6 @@
       .hero-lp .hero-acoes { flex-direction: column; align-items: stretch; gap: 12px; }
       .hero-lp .botao-hero { text-align: center; width: 100%; box-sizing: border-box; margin-top: 0; }
     }
-    /* Hero da Black Friday: preço, oferta e os dois botões acima da dobra no celular */
-    .bf-preco-hero { margin: 0 0 26px; }
-    .bf-preco-hero .bf-preco-ano { font-family: var(--fonte-titulo); font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 300; color: var(--branco); line-height: 1; }
-    .bf-preco-hero .bf-preco-ano small { font-size: 0.45em; letter-spacing: 0.08em; text-transform: uppercase; margin-left: 6px; opacity: 0.85; }
-    .bf-preco-hero p { margin-top: 8px; font-size: 1.02rem; color: rgba(255,255,255,0.88); }
-    .bf-preco-hero s { opacity: 0.65; margin: 0 4px; }
-    .bf-preco-hero b { color: var(--acento); font-weight: 600; }
-    .bf-aviso-mensal { display: block; margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #F4F1EA; border: 1px solid var(--linha); color: var(--tinta); font-size: 0.8rem; font-weight: 500; line-height: 1.45; }
     .lp-depo { margin: 22px 0 0; padding: 18px 20px 16px; border: 1px solid var(--linha); border-radius: 14px; background: var(--neblina); }
     .lp-depo blockquote { font-family: var(--fonte-titulo); font-size: 1.05rem; line-height: 1.45; color: var(--navy); margin: 0 0 10px; }
     .lp-depo figcaption { font-size: 0.8rem; color: var(--cinza-texto); }
@@ -178,17 +163,6 @@
     .lp-garantia { grid-column: 1 / -1; font-size: 0.82rem; color: var(--cinza-texto); line-height: 1.55; margin: 4px 0 0; }
     @media (max-width: 760px) {
       .lp-form-grupo { grid-template-columns: 1fr; }
-    }
-    body.bf-on .hero-lp .hero-texto { display: flex; flex-direction: column; }
-    @media (max-width: 760px) {
-      body.bf-on .hero-lp { padding: 112px 0 36px; }
-      body.bf-on .hero-lp h1 { font-size: 1.7rem; margin-bottom: 14px; }
-      body.bf-on .hero-lp .hero-sub { font-size: 0.95rem; margin-bottom: 16px; }
-      body.bf-on .bf-faixa { margin-bottom: 16px; }
-      body.bf-on .hero-lp .hero-acoes { order: 4; margin-bottom: 18px; }
-      body.bf-on .bf-preco-hero { order: 3; margin-bottom: 18px; }
-      body.bf-on .hero-lp .hero-prova { order: 5; margin-bottom: 16px; }
-      body.bf-on .hero-lp .hero-selo { order: 6; }
     }
 
     /* comparativo */
@@ -231,19 +205,10 @@
   </div>
   <div class="contentor hero-grade">
     <div class="hero-texto">
-      <div class="bf-faixa" id="bfFaixa" hidden><b>Black Friday até 30/11 · 15 primeiros barcos</b></div>
       <div id="heroPadrao">
         <p class="olho">Contratação 100% online</p>
         <h1>Monte seu SAFEBOAT.<br>Contrate em <em>5 minutos</em>.</h1>
         <p class="hero-sub">Três perguntas sobre o seu barco, o preço na tela e o pagamento online. A rede de instaladores SAFEBOAT instala em até 30 dias — sem furar o casco, sem obra, em cerca de 4 horas — ou enviamos o kit para o seu instalador.</p>
-      </div>
-      <div id="heroBf" hidden>
-        <h1>Ativação e instalação por nossa conta no plano <em>anual</em>.</h1>
-        <p class="hero-sub">Plano anual R$ 2.490. Você economiza a partir de R$ 2.100. A central monitora baterias, bomba de porão, alagamento e fumaça, tem alarme sonoro, lê a rede NMEA e avisa no celular, 24h. Instalamos em até 30 dias, em cerca de 4 horas, sem furar o casco.</p>
-        <div class="bf-preco-hero">
-          <div class="bf-preco-ano">R$ 2.490<small>/ano</small></div>
-          <p>Ativação + instalação: <s>R$ 2.100</s> por <b>R$ 0</b></p>
-        </div>
       </div>
       <div class="hero-prova">
         <span class="hp"><strong>3</strong> naufrágios evitados</span>
@@ -254,7 +219,7 @@
       </div>
       <div class="hero-acoes">
         <a class="botao botao-claro botao-hero" href="#montar">Montar meu plano</a>
-        <a class="botao botao-contorno botao-hero" href="https://wa.me/5548991400063?text=Ol%C3%A1!%20Vi%20a%20oferta%20da%20Black%20Friday%20e%20quero%20falar%20com%20um%20especialista." target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="botao botao-contorno botao-hero" href="https://wa.me/5548991400063?text=Ol%C3%A1!%20Quero%20contratar%20o%20SAFEBOAT%20e%20falar%20com%20um%20especialista." target="_blank" rel="noopener">Falar no WhatsApp</a>
       </div>
       <p class="hero-selo">Equipamento em comodato &nbsp;·&nbsp; Instalação em ~4 horas &nbsp;·&nbsp; Suporte em português</p>
     </div>
@@ -371,13 +336,11 @@
             <span class="lp-preco" id="lpPvMensal">R$ 249/mês</span>
             <b>Mensal, no cartão</b>
             <small>Recorrência no cartão de crédito, sem comprometer o limite. Cancele quando quiser.</small>
-            <span class="bf-aviso-mensal" id="bfAvisoMensal" hidden>A Black Friday vale só no plano anual. Se escolher o mensal, a ativação e a instalação voltam a ser cobradas.</span>
           </button>
           <button class="lp-opcao" data-plano="anual" type="button">
             <span class="lp-preco" id="lpPvAnual">R$ 2.490/ano</span>
             <b>Anual · 2 meses grátis</b>
             <small>Pague 10 meses e use 12 — economia de R$ 498/ano no plano base.</small>
-            <span class="bf-selo" id="bfSelo" hidden></span>
           </button>
         </div>
         <div class="lp-nav">
@@ -479,7 +442,6 @@
       <h2>Antes de contratar</h2>
     </div>
     <div class="lp-faq">
-      <details id="bfFaq" hidden><summary>A Black Friday vale para o que eu montar aqui?</summary><p>Até 30/11, no plano anual, a ativação do kit base e a instalação pela rede SAFEBOAT saem por nossa conta, para os 15 primeiros barcos. Opcionais (câmera, VIB, térmica e sensor de bateria) seguem com o valor normal. Se o motor usa rede CAN, o conversor sai por R$ 500. No mensal, ou depois do dia 30, vale a tabela usual.</p></details>
       <details><summary>A instalação exige obra ou furo no casco?</summary><p>Não. A instalação é feita pela equipe SAFEBOAT em cerca de 4 horas, sem furar o casco e sem interferir na estética da embarcação.</p></details>
       <details><summary>O equipamento é meu?</summary><p>O hardware é da SAFEBOAT, em comodato — você paga a taxa de ativação uma única vez e a assinatura mensal ou anual; a instalação pode ser feita pela rede de instaladores SAFEBOAT ou pelo seu instalador. Se o equipamento falhar, a reposição é por nossa conta.</p></details>
       <details><summary>E se eu não souber qual rede meu barco tem?</summary><p>Escolha "Não sei dizer" no passo 1. Contratamos pelo kit base e a equipe técnica confirma na instalação; se houver rede de motor, o ajuste é combinado com você antes de qualquer cobrança extra.</p></details>
@@ -585,30 +547,14 @@ const eventoOrigem = () => {
 
 /* ── cálculo ── */
 /* implBase vai para a proposta como `valor` — a proposta soma câmeras/VIB/térmica pelos marcadores */
-/* Black Friday 2026: de 22/11 a 30/11 (horário de Brasília), no plano ANUAL a
-   ativação do kit base (REDES[...].valor) e a instalação pela rede SAFEBOAT
-   são isentas. Opcionais (câmera, VIB, térmica, sensor de bateria) seguem
-   com o valor normal. A proposta recebe valor 0 e, sem o marcador #INST,
-   não cobra instalação; a tela mostra "isenta (cortesia SAFEBOAT)". Fora
-   do prazo nada muda; em localhost, ?bf=1 força a promoção para teste. */
-const BF = { ini: new Date('2026-11-22T00:00:00-03:00'), fim: new Date('2026-12-01T00:00:00-03:00') };
-const bfTeste = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && qs.get('bf') === '1';
-const bfAtiva = () => bfTeste || (Date.now() >= BF.ini.getTime() && Date.now() < BF.fim.getTime());
-const bfVale = () => bfAtiva() && st.plano === 'anual';
-/* Regra do Marcelo (22/11): o desconto cobre o kit com a central (R$ 1.100, ou R$ 1.300 com NMEA).
-   No kit de rede CAN o conversor J1939-NMEA não entra: o cliente paga R$ 500. */
-const BF_CONVERSOR = 500;
-const bfAtivacao = () => (st.rede === 'can' ? BF_CONVERSOR : 0);
-const implBase = () => (bfVale() ? bfAtivacao() : REDES[st.rede].valor) + (st.bateria ? BATERIA : 0);
+const implBase = () => REDES[st.rede].valor + (st.bateria ? BATERIA : 0);
 const implTotal = () => Math.round((implBase() + st.cams * CAMERA.impl + st.vibs * VIB.impl + st.terms * TERM.impl) * 100) / 100;   // taxa de ativação (hardware em comodato)
 /* Taxa de instalação — rede de instaladores SAFEBOAT (mesma regra do CRM e da proposta):
    R$1.000 + R$100 com rede NMEA/CAN + R$100 por câmera de vigilância + R$100 por câmera térmica.
    "Tenho meu instalador" = kit completo enviado, sem taxa. */
 const INST = { base: 1000, rede: 100, camera: 100, termica: 100 };
 const instCalc = () => INST.base + ((st.rede === 'nmea' || st.rede === 'can') ? INST.rede : 0) + st.cams * INST.camera + st.terms * INST.termica;
-/* Black Friday: no plano anual a instalação pelos instaladores SAFEBOAT também é isenta */
-const instTotal = () => st.inst === 'SB' ? (bfVale() ? 0 : instCalc()) : 0;
-const bfEconomia = () => REDES[st.rede].valor - bfAtivacao() + (st.inst === 'SB' ? instCalc() : 0);
+const instTotal = () => st.inst === 'SB' ? instCalc() : 0;
 const unicoTotal = () => Math.round((implTotal() + instTotal()) * 100) / 100;   // pago no fechamento: ativação + instalação
 const assinatura = (p) => (p === 'anual')
   ? Math.round((PLANOS.anual.base + st.cams * CAMERA.anual + st.vibs * VIB.anual + termAssin('anual')) * 100) / 100
@@ -703,23 +649,11 @@ function render() {
   $('#lpVibRecom').style.display = st.sel === 'mecanico' ? 'block' : 'none';
   $('#lpPvMensal').textContent = fmt(assinatura('mensal')) + '/mês';
   $('#lpPvAnual').textContent = fmt(assinatura('anual')) + '/ano';
-  $('#lpPvInst').textContent = bfVale() ? 'Grátis na Black Friday' : fmt(instCalc());
-  $('#lpInstDet').textContent = bfVale()
-    ? 'Recomendado · Grátis na Black Friday. A gente instala em até 30 dias, em cerca de 4 horas, sem furar o casco. Fora desta semana a taxa é R$ 1.000 + adicionais.'
-    : 'Instalação básica R$ 1.000 + R$ 100 por câmera térmica + R$ 100 por câmera de vigilância + R$ 100 para leitura do motor. Em até 30 dias, pela rede de instaladores SAFEBOAT.';
+  $('#lpPvInst').textContent = fmt(instCalc());
+  $('#lpInstDet').textContent = 'Instalação básica R$ 1.000 + R$ 100 por câmera térmica + R$ 100 por câmera de vigilância + R$ 100 para leitura do motor. Em até 30 dias, pela rede de instaladores SAFEBOAT.';
   const instAjuda = $('#lpInstAjuda');
   if (instAjuda) {
-    instAjuda.textContent = bfVale()
-      ? 'Na Black Friday, no plano anual, a ativação do kit base e a instalação pela rede SAFEBOAT saem por nossa conta. O equipamento é da SAFEBOAT, em comodato: se falhar, a reposição é por nossa conta.'
-      : (bfAtiva()
-        ? 'Os equipamentos são da SAFEBOAT, em comodato — a taxa de ativação cobre o hardware. No plano anual da Black Friday, a ativação do kit base e a instalação pela rede SAFEBOAT saem por nossa conta. A instalação é escolha sua.'
-        : 'Os equipamentos são da SAFEBOAT, em comodato — a taxa de ativação cobre o hardware. A instalação é escolha sua.');
-  }
-  if (bfAtiva()) {
-    $('#bfSelo').hidden = false;
-    $('#bfSelo').textContent = 'Black Friday até 30/11: ativação do kit e instalação por nossa conta. Você economiza ' + fmt(bfEconomia()) + '.' + (st.rede === 'can' ? ' O conversor da rede CAN sai por ' + fmt(BF_CONVERSOR) + '.' : '');
-    const avisoM = $('#bfAvisoMensal');
-    if (avisoM) avisoM.hidden = false;
+    instAjuda.textContent = 'Os equipamentos são da SAFEBOAT, em comodato — a taxa de ativação cobre o hardware. A instalação é escolha sua.';
   }
   const btnPag = $('#lpConcluir');
   if (btnPag && passo !== 5) {
@@ -732,12 +666,12 @@ function render() {
       ? 'O anual vale 12 meses (pague 10, use 12). A assinatura só começa a contar depois da instalação. Se o equipamento falhar, a reposição é por nossa conta.'
       : 'O mensal pode ser cancelado a qualquer momento. A assinatura só começa a contar depois da instalação. Se o equipamento falhar, a reposição é por nossa conta.';
   }
-  const totRotulo = (instTotal() || (bfVale() && st.inst === 'SB'))
+  const totRotulo = instTotal()
     ? 'Ativação + instalação (única):'
     : 'Ativação (única):';
   $('#lpTotais').innerHTML =
     '<span>' + totRotulo + ' ' +
-    (bfVale() ? '<s>' + fmt(unicoTotal() + bfEconomia()) + '</s>' : '') + '<b>' + fmt(unicoTotal()) + '</b>' + (st.naosei ? ' <small>· a confirmar na instalação</small>' : '') + '</span>' +
+    '<b>' + fmt(unicoTotal()) + '</b>' + (st.naosei ? ' <small>· a confirmar na instalação</small>' : '') + '</span>' +
     '<span>Assinatura: <b>' + fmt(assinatura(st.plano)) + PLANOS[st.plano].sufixo + '</b></span>';
 }
 
@@ -861,7 +795,6 @@ function resumoTexto() {
     (st.naosei ? ' (não soube informar — confirmar na instalação)' : '') +
     '\nKit: ' + kitAtual().join(', ') +
     '\nAtivação (hardware em comodato): ' + fmt(implTotal()) +
-    (bfVale() ? '\nBLACK FRIDAY: ativação do kit base e instalação isentas no plano anual (desconto de ' + fmt(bfEconomia()) + ')' + (st.rede === 'can' ? '; conversor da rede CAN ' + fmt(BF_CONVERSOR) : '') : '') +
     '\nInstalação: ' + (st.inst === 'SB' ? 'instaladores SAFEBOAT — ' + fmt(instTotal()) : 'instalador próprio do cliente (kit enviado)') +
     '\nAssinatura: ' + fmt(assinatura(st.plano)) + PLANOS[st.plano].sufixo + ' (' + st.plano + ')' +
     (Object.keys(utm).length ? '\nCampanha: ' + Object.entries(utm).map(([k, v]) => k + '=' + v).join(' ') : '');
@@ -952,9 +885,7 @@ function kitProposta() {
   if (st.cams) k.push('#CAM=' + st.cams);
   if (st.vibs) k.push('#VIB=' + st.vibs);
   if (st.terms) k.push('#TERM=' + st.terms);
-  /* Black Friday com instaladores SAFEBOAT: sem o marcador #INST a proposta não cobra
-     instalação (regra das propostas anteriores: a ativação já inclui a instalação). */
-  if (!(bfVale() && st.inst === 'SB')) k.push('#INST=' + st.inst);
+  k.push('#INST=' + st.inst);
   return k.join(' + ');
 }
 
@@ -1047,7 +978,7 @@ function montarFechamento(nome) {
     const mpAno = mpAnualUrl(total);
     html =
       '<div class="lp-fech-bloco" style="grid-column:1/-1"><h4>' + (instTotal() ? 'Pagamento único — ativação + instalação + anuidade' : 'Pagamento único — ativação + anuidade') + '</h4><div class="v">' + fmt(total) + '</div>' +
-      '<p>' + (bfVale() ? 'Black Friday: ativação do kit base e instalação por nossa conta. ' : '') + 'Ativação (' + fmt(implTotal()) + ')' + (instTotal() ? ' + instalação (' + fmt(instTotal()) + ')' : '') + ' + assinatura anual (' + fmt(anual) + ', com 2 meses de cortesia).</p>' +
+      '<p>' + 'Ativação (' + fmt(implTotal()) + ')' + (instTotal() ? ' + instalação (' + fmt(instTotal()) + ')' : '') + ' + assinatura anual (' + fmt(anual) + ', com 2 meses de cortesia).</p>' +
       (mpAno
         ? '<a class="botao botao-navy lp-btn-mini" href="' + mpAno + '" target="_blank" rel="noopener">💳 Pagar no cartão — ' + fmt(total) + '</a>' +
           '<p style="margin:8px 0 10px">1x sem juros · em até 12x com juros da operadora · ou, se preferir, use o PIX abaixo:</p>'
@@ -1085,27 +1016,6 @@ function montarFechamento(nome) {
   $('#lpZap').href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msg);
 }
 
-/* Black Friday: mostra a faixa, a FAQ da campanha e deixa o plano anual pré-selecionado */
-if (bfAtiva()) {
-  document.body.classList.add('bf-on');
-  $('#bfFaixa').hidden = false;
-  const bfFaq = $('#bfFaq');
-  if (bfFaq) bfFaq.hidden = false;
-  st.plano = 'anual';
-  document.querySelectorAll('#lpPlano .lp-opcao').forEach((x) => x.classList.toggle('sel', x.dataset.plano === 'anual'));
-  const heroPad = $('#heroPadrao');
-  const heroBf = $('#heroBf');
-  if (heroPad) heroPad.hidden = true;
-  if (heroBf) heroBf.hidden = false;
-  const ciclo = $('#cicloPagamento');
-  if (ciclo) ciclo.textContent = 'No plano anual da Black Friday você paga só a anuidade de R$ 2.490, no PIX ou no cartão. A ativação do kit base e a instalação ficam por nossa conta.';
-  const p1 = $('#lpP1Ajuda');
-  if (p1) p1.textContent = 'Se não souber, escolha “Não sei dizer”. Isso não muda a oferta da Black Friday — nossa equipe confirma na instalação.';
-  const opc = $('#lpOpcAjuda');
-  if (opc) opc.textContent = 'A Black Friday zera a ativação do kit base e a instalação no plano anual. Câmeras, VIB, câmera térmica e o sensor de consumo de bateria são opcionais e têm valor à parte.';
-  const bat = document.querySelector('#lpBateria') && document.querySelector('#lpBateria').closest('.lp-add') && document.querySelector('#lpBateria').closest('.lp-add').querySelector('small');
-  if (bat) bat.textContent = 'O kit base já mostra a tensão das baterias. Este sensor acrescenta a medição de corrente (consumo). + R$ 400 na ativação — não está incluso na isenção.';
-}
 render();
 </script>
 </body>
