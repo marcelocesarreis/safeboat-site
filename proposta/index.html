@@ -1866,6 +1866,10 @@ function fidelBoxHTML() {
 }
 /* #BF: condição Black Friday 2026 (ativação do kit e instalação isentas) — vale só no plano anual */
 const bf = () => String(p.kit || '').split(' + ').indexOf('#BF') !== -1;
+/* A campanha acabou em 30/11 (horário de Brasília). Proposta #BF já aceita segue
+   com o valor combinado; proposta #BF ainda aberta não pode mais ser fechada. */
+const BF_FIM = new Date('2026-12-01T00:00:00-03:00');
+const bfEncerrada = () => bf() && p.status !== 'aceita' && Date.now() >= BF_FIM.getTime();
 const maqTxt = (n) => n + ' máquina' + (n > 1 ? 's' : '');
 /* O que a ativação cobre — em upgrade e renovação ela pode ser leitura de
    motorização, sensor de corrente, câmeras, ou uma combinação. */
@@ -2337,7 +2341,7 @@ function novaInvestHTML() {
     '<div class="comp-nota">' + (unico || !isRenov() ? 'O <b>pagamento único</b> é feito uma vez, no fechamento' + (unico ? ' (hardware em comodato' + (instValor() ? ' e instalação' : '') + ')' : '') + '. ' : '') + ' O valor <b>por mês</b> é ' + (aditivo() ? 'o acréscimo na sua assinatura' : 'a sua assinatura') + ' — escolha abaixo se prefere pagar mensal ou anual.</div>' +
     '</section>' +
     '<section id="secPlano"><h2>' + passo + (aditivo() ? 'Como prefere pagar o acréscimo da assinatura?' : 'Como prefere pagar a assinatura?') + '</h2>' +
-    (bf() ? '<div class="invest-hint">🖤 <b>Black Friday SAFEBOAT</b> — até 30/11, no <b>plano anual</b>, a ativação do kit e a instalação são por nossa conta.</div>' : '') +
+    (bf() ? (bfEncerrada() ? '<div class="invest-hint">A condição de <b>Black Friday</b> desta proposta terminou em 30/11 e ela não pode mais ser fechada. Fale com a SAFEBOAT para receber uma proposta nova.</div>' : '<div class="invest-hint">🖤 <b>Black Friday SAFEBOAT</b> — até 30/11, no <b>plano anual</b>, a ativação do kit e a instalação são por nossa conta.</div>') : '') +
     '<div class="invest">' +
       (bf() ? '' :
       '<div class="card plan" data-plano="mensal"><div class="mark"></div><div class="t">Mensal</div><div class="v">' + fmtBRL(assinCom('mensal')) + '<small>/mês</small></div>' +
@@ -2512,6 +2516,13 @@ function renderAceite() {
       pagamentoHTML();
     wirePagamento();
     garantirLinksMP();
+    return;
+  }
+  if (bfEncerrada()) {
+    sec.innerHTML = '<h2>Contratação</h2><div class="aceite">' +
+      '<div style="font-size:14px;color:#3A3F4E">Esta proposta era da <b>Black Friday</b>, que terminou em 30/11, e não pode mais ser fechada.</div>' +
+      '<a class="cta" style="display:block;text-align:center;text-decoration:none;margin-top:16px" href="https://wa.me/5548991400063?text=' + encodeURIComponent('Olá! Minha proposta nº ' + p.numero + ' era da Black Friday e quero uma proposta nova.') + '" target="_blank" rel="noopener">Pedir uma proposta nova no WhatsApp</a>' +
+    '</div>';
     return;
   }
   const gIcon = '<svg width="17" height="17" viewBox="0 0 48 48" style="flex:none"><path fill="#4285F4" d="M45 24c0-1.6-.1-2.8-.4-4H24v7.6h12c-.2 2-1.6 5-4.6 7l7 5.4C42.8 42 45 33.9 45 24z"/><path fill="#34A853" d="M24 46c6.5 0 11.9-2.1 15.9-5.8l-7-5.4c-2 1.3-4.5 2.1-8.9 2.1-6.3 0-11.6-4.2-13.5-9.9l-7.2 5.6C7.8 40.5 15.3 46 24 46z"/><path fill="#FBBC05" d="M10.5 27c-.5-1.5-.8-3.1-.8-4.9s.3-3.4.8-4.9l-7.2-5.6C1.9 15 1 19.4 1 22.1s.9 7.1 2.3 10.5l7.2-5.6z"/><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.2-6.2C35.9 3.3 30.5 1 24 1 15.3 1 7.8 6.5 4.3 14.6l7.2 5.6C13.4 13.7 18.7 9.5 24 9.5z"/></svg>';
@@ -2861,6 +2872,7 @@ function preencherContratoDOM(doc, ac) {
 }
 
 async function aceitarProposta() {
+  if (bfEncerrada()) { renderAceite(); return; }
   const nome = document.getElementById('aNome').value.trim();
   const doc = document.getElementById('aDoc').value.trim();
   const email = (authUser ? authUser.email : document.getElementById('aEmail').value.trim().toLowerCase());
