@@ -526,52 +526,76 @@
     </div>
 
     <div class="vib-grade">
-      <figure class="vib-render revela">
-        <img id="imgVibRender" src="img/render-vib.png" alt="Sensor SAFEBOAT VIB com a marca gravada na tampa" loading="lazy">
-        <figcaption>Sensor VIB · fixação magnética na caixa reversora, entre motor e propulsão · bateria de ~1 ano · sem fios</figcaption>
-      </figure>
+      <div class="vib-col revela">
+        <figure class="vib-render">
+          <img id="imgVibRender" src="img/render-vib.png" alt="Sensor SAFEBOAT VIB com a marca gravada na tampa" loading="lazy">
+          <figcaption>Sensor VIB · fixação magnética na caixa reversora, entre motor e propulsão · bateria de ~1 ano · sem fios</figcaption>
+        </figure>
+        <figure class="vib-video">
+          <video controls playsinline preload="none" poster="video/vib-capa.jpg" src="video/vib.mp4"
+                 data-en="video/vib-en.mp4" data-capa-en="video/vib-en-capa.jpg"
+                 aria-label="Vídeo: como o VIB funciona, em 1 minuto"></video>
+          <figcaption>SAFEBOAT Explicado · o VIB em 1 minuto</figcaption>
+        </figure>
+      </div>
 
       <div class="vib-demo revela">
         <div class="vib-fone">
           <div class="vib-fone-tela">
             <div class="vib-app-cab">
               <span>AZIMUT 500 · TWO ANGEL'S</span>
-              <b>MOTOR BOMBORDO</b>
+              <b>SAÚDE DOS MOTORES</b>
             </div>
-            <div class="vib-saude">
-              <div class="vib-ring">
-                <svg viewBox="0 0 104 104" aria-hidden="true">
-                  <circle cx="52" cy="52" r="45" fill="none" stroke="#3A466B" stroke-width="9"/>
-                  <circle id="vibRingArc" cx="52" cy="52" r="45" fill="none" stroke="#ACDD8B" stroke-width="9"
-                          stroke-linecap="round" stroke-dasharray="260 283" transform="rotate(-90 52 52)"/>
-                </svg>
-                <div class="vib-ring-val"><b id="vibSaude">92</b><span>saúde VIB</span></div>
-              </div>
-              <div class="vib-chips">
-                <span class="vib-chip"><i class="fg-ok"></i>Alinhamento</span>
-                <span class="vib-chip"><i class="fg-ok"></i>Fixação</span>
-                <span class="vib-chip"><i class="fg-obs"></i>Combustão</span>
-                <span class="vib-chip"><i class="fg-ok"></i>Rolamentos</span>
-              </div>
+            <div class="vib-veredito">
+              <i aria-hidden="true">!</i>
+              <div><b>1 ponto para observar</b><span>Eixo de boreste. O restante já verificado está em ordem.</span></div>
             </div>
-            <div class="vib-graf">
-              <div class="vib-graf-tit">Vibração · tendência <span>30 dias</span></div>
-              <svg viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true">
-                <line x1="0" y1="58" x2="300" y2="58" stroke="#3A466B" stroke-dasharray="4 5"/>
-                <text x="4" y="53" fill="#98A3BE" font-size="8.5">linha de base</text>
-                <polyline id="vibLinha" fill="none" stroke="#ACDD8B" stroke-width="2.5" stroke-linejoin="round"
-                  points="0,56 28,57 56,54 84,58 112,55 140,57 168,52 196,54 224,47 252,45 280,41 300,40"/>
-                <circle id="vibPonta" cx="300" cy="40" r="3.5" fill="#ACDD8B"/>
+            <div class="vib-abas">
+              <div><b>Bombordo</b><span class="tx-ok">tudo certo</span></div>
+              <div class="ativa"><b>Boreste</b><span class="tx-obs">1 para observar</span></div>
+            </div>
+            <div class="vib-cartao">
+              <div class="vib-rot">Conjunto propulsivo</div>
+              <svg class="vib-conjunto" viewBox="0 0 260 100" aria-hidden="true">
+                <line x1="6" y1="71" x2="140" y2="71" stroke="#3A466B" stroke-width="3" stroke-linecap="round"/>
+                <rect x="26" y="12" width="48" height="12" rx="4" fill="#8FC46F"/>
+                <rect x="14" y="22" width="84" height="40" rx="6" fill="#ACDD8B"/>
+                <rect x="22" y="30" width="46" height="5" rx="2.5" fill="#8FC46F"/>
+                <rect x="22" y="40" width="46" height="5" rx="2.5" fill="#8FC46F"/>
+                <circle cx="84" cy="38" r="7" fill="#8FC46F"/>
+                <rect x="22" y="62" width="16" height="7" rx="2" fill="#ACDD8B"/>
+                <rect x="74" y="62" width="16" height="7" rx="2" fill="#ACDD8B"/>
+                <rect x="101" y="34" width="30" height="30" rx="5" fill="#ACDD8B"/>
+                <line class="vib-eixo-halo" x1="131" y1="53" x2="224" y2="80" stroke="#FCE283" stroke-width="11" stroke-linecap="round"/>
+                <line x1="131" y1="53" x2="224" y2="80" stroke="#FCE283" stroke-width="4.5" stroke-linecap="round"/>
+                <g transform="rotate(16 230 82)">
+                  <ellipse cx="230" cy="70" rx="5" ry="11" fill="#ACDD8B"/>
+                  <ellipse cx="230" cy="94" rx="5" ry="11" fill="#ACDD8B"/>
+                  <rect x="225" y="77" width="12" height="10" rx="4" fill="#8FC46F"/>
+                </g>
               </svg>
-              <div class="vib-graf-leg">Leve subida nas últimas 3 navegações — dentro do normal, acompanhando.</div>
+              <div class="vib-pecas">
+                <span class="vib-peca"><b>Motor</b><em class="tx-ok">ok</em></span>
+                <span class="vib-peca"><b>Coxins</b><em class="tx-ok">ok</em></span>
+                <span class="vib-peca"><b>Reversora</b><em class="tx-ok">ok</em></span>
+                <span class="vib-peca ativa"><b>Eixo</b><em class="tx-obs">observar</em></span>
+                <span class="vib-peca"><b>Hélice</b><em class="tx-ok">ok</em></span>
+              </div>
+            </div>
+            <div class="vib-cartao">
+              <div class="vib-achado-cab"><b>Eixo de boreste</b><span class="vib-selo-obs">Observar</span></div>
+              <div class="vib-rot">O que o VIB percebeu</div>
+              <p>Em cruzeiro, o eixo de boreste vibra quase o dobro do de bombordo. Em rotação baixa os dois são iguais.</p>
+              <div class="vib-rot">O que fazer</div>
+              <p>Peça para conferir o alinhamento do eixo com a reversora na próxima manutenção. Pode continuar navegando.</p>
             </div>
             <div class="vib-msg" id="vibMsg">
-              <div class="vib-msg-who">Assistente VIB · análise de ontem</div>
-              Motor operou bem. A vibração de combustão a plena carga segue <b>um pouco acima do motor gêmeo</b> — nada urgente; vale citar os bicos injetores na próxima revisão.
+              <div class="vib-msg-who">Assistente VIB · última navegação</div>
+              Vibração dentro do habitual nos dois motores, da lenta ao cruzeiro. A única diferença apareceu no eixo de boreste, em cruzeiro.
             </div>
           </div>
         </div>
-        <p class="vib-demo-leg">Interface real da saúde do motor — desenvolvida para o app SAFEBOAT</p>
+        <p class="vib-demo-leg">Reprodução da tela Saúde dos motores do app SAFEBOAT — cada peça com a sua cor</p>
       </div>
 
       <div class="vib-texto revela">
@@ -584,7 +608,7 @@
         <div class="vib-conta">
           <div><strong>R$ 45–80 mil</strong><span>a retífica de um diesel marítimo</span></div>
           <div class="vib-vs" aria-hidden="true">vs</div>
-          <div><strong>R$ 49,90<small>/mês</small></strong><span>o VIB por motor · instalação R$ 600</span></div>
+          <div><strong>Semanas antes</strong><span>o aviso do VIB chega antes de a avaria aparecer</span></div>
         </div>
         <div class="vib-pioneiro">
           <span class="vib-pioneiro-selo">Pioneirismo mundial</span>
@@ -609,35 +633,85 @@
     </div>
 
     <div class="vib-grade">
-      <figure class="vib-render revela">
-        <img src="img/render-termica.jpg" alt="Câmera térmica SAFEBOAT — case compacto com a marca e a lente térmica" loading="lazy">
-        <figcaption>Câmera térmica SAFEBOAT · case compacto · grande-angular 110° · 12 V do barco · Wi-Fi para o hub SAFEBOAT</figcaption>
-      </figure>
+      <div class="vib-col revela">
+        <figure class="vib-render">
+          <img src="img/render-termica.jpg" alt="Câmera térmica SAFEBOAT — case compacto com a marca e a lente térmica" loading="lazy">
+          <figcaption>Câmera térmica SAFEBOAT · case compacto · grande-angular 110° · 12 V do barco · Wi-Fi para o hub SAFEBOAT</figcaption>
+        </figure>
+        <figure class="vib-video">
+          <video controls playsinline preload="none" poster="video/termica-capa.jpg" src="video/termica.mp4"
+                 data-en="video/termica-en.mp4" data-capa-en="video/termica-en-capa.jpg"
+                 aria-label="Vídeo: como a câmera térmica funciona, em 1 minuto"></video>
+          <figcaption>SAFEBOAT Explicado · a câmera térmica em 1 minuto</figcaption>
+        </figure>
+      </div>
 
       <div class="vib-demo revela">
         <div class="vib-fone">
-          <div class="vib-fone-tela">
+          <div class="vib-fone-tela tela-noite">
             <div class="vib-app-cab">
-              <span>CÂMERA 01 · TETO · ● ALERTA</span>
-              <b>MOTOR BE · CRUZEIRO · 4 Hz</b>
+              <span>AZIMUT 500 · TWO ANGEL'S</span>
+              <b>ANÁLISE INTEGRADA</b>
             </div>
-            <div style="margin:10px 0;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,#0b0b2a 0%,#3a0f5e 28%,#b8291c 55%,#f28c1a 78%,#fff3b0 100%);position:relative">
-              <span style="position:absolute;left:12px;bottom:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:6px">ALTERNADOR +34 °C · z = 7,2</span>
-              <span style="position:absolute;right:12px;top:10px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:6px">TURBO 165 °C · normal</span>
+            <div class="term-fontes">
+              <span><i class="fg-ok"></i>Painel · agora</span>
+              <span><i class="fg-ok"></i>VIB · agora</span>
+              <span><i class="fg-ok"></i>Térmica · agora</span>
             </div>
-            <div class="vib-chips">
-              <span class="vib-chip"><i class="fg-obs"></i>Alternador</span>
-              <span class="vib-chip"><i class="fg-ok"></i>Escape</span>
-              <span class="vib-chip"><i class="fg-ok"></i>Mancal</span>
-              <span class="vib-chip"><i class="fg-ok"></i>Quadro elétrico</span>
+            <div class="term-seg">
+              <span>Real</span><span class="ativa">Térmica</span><span>Vibração</span><span>Câmera</span>
             </div>
+            <div class="term-img">
+              <svg viewBox="0 0 264 176" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <radialGradient id="tgTurbo"><stop offset="0" stop-color="#FFF6C2"/><stop offset=".22" stop-color="#FDB42F"/><stop offset=".5" stop-color="#D8452B"/><stop offset=".78" stop-color="#7A1F86" stop-opacity=".75"/><stop offset="1" stop-color="#3B0F70" stop-opacity="0"/></radialGradient>
+                  <radialGradient id="tgAlt"><stop offset="0" stop-color="#FCA636"/><stop offset=".35" stop-color="#E2552C"/><stop offset=".7" stop-color="#8A2390" stop-opacity=".7"/><stop offset="1" stop-color="#3B0F70" stop-opacity="0"/></radialGradient>
+                  <radialGradient id="tgMorno"><stop offset="0" stop-color="#8E2C9B" stop-opacity=".85"/><stop offset="1" stop-color="#3B0F70" stop-opacity="0"/></radialGradient>
+                  <filter id="tgBorra" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+                </defs>
+                <rect width="264" height="176" fill="#1B0C41"/>
+                <g filter="url(#tgBorra)">
+                  <ellipse cx="74" cy="104" rx="70" ry="46" fill="url(#tgMorno)"/>
+                  <ellipse cx="196" cy="100" rx="72" ry="50" fill="url(#tgMorno)"/>
+                  <ellipse cx="204" cy="66" rx="40" ry="34" fill="url(#tgTurbo)"/>
+                  <ellipse cx="150" cy="118" rx="27" ry="23" fill="url(#tgAlt)"/>
+                </g>
+                <g fill="none" stroke="#C9B6FF" stroke-opacity=".5" stroke-width="1.1" stroke-linejoin="round">
+                  <path d="M0 40 L30 40 L42 92 Q52 124 76 132 L76 176"/>
+                  <path d="M264 40 L236 40 L224 92 Q214 124 190 132 L190 176"/>
+                  <path d="M84 176 L92 118 L84 110 L90 94 L112 94 L116 110 L110 118 L116 176"/>
+                  <path d="M150 176 L156 118 L150 110 L156 94 L178 94 L182 110 L176 118 L182 176"/>
+                </g>
+                <circle class="term-alvo" cx="150" cy="118" r="11" fill="none" stroke="#fff" stroke-width="2"/>
+              </svg>
+              <span class="term-tag term-tag-a">ALTERNADOR · 34 °C acima do normal</span>
+              <span class="term-tag term-tag-b">TURBO 165 °C · normal</span>
+              <div class="term-escala" aria-hidden="true"><i></i><span>180 °C</span><span>100</span><span>20</span></div>
+            </div>
+            <div class="vib-abas vib-abas-simples">
+              <div><b>Bombordo</b></div>
+              <div class="ativa"><b>Boreste</b></div>
+            </div>
+            <div class="term-tiles">
+              <div><span>Rotação</span><b>2.150</b><small>rpm</small></div>
+              <div><span>Água</span><b>82</b><small>°C</small></div>
+              <div><span>Vibração</span><b>2,5</b><small>mm/s</small></div>
+              <div><span>Mais quente</span><b>165</b><small>°C</small></div>
+            </div>
+            <div class="vib-rot">Peças vistas pela câmera · máxima medida</div>
+            <ul class="term-lista">
+              <li class="vib-peca"><i class="fg-obs"></i><span>Alternador</span><b>96 °C</b></li>
+              <li class="vib-peca"><i class="fg-ok"></i><span>Turbo</span><b>165 °C</b></li>
+              <li class="vib-peca"><i class="fg-ok"></i><span>Escape seco isolado</span><b>88 °C</b></li>
+              <li class="vib-peca"><i class="fg-ok"></i><span>Tampa de válvulas</span><b>79 °C</b></li>
+            </ul>
             <div class="vib-msg">
               <div class="vib-msg-who">Assistente térmico · agora</div>
-              O alternador do motor de boreste está <b>34 °C acima</b> do normal para este regime. Escape e turbo normais. Sugestão: verificar tensão da correia e rolamento na próxima parada.
+              O alternador de boreste está 34 °C acima do normal para este regime. Turbo e escape normais. Sugestão: verificar tensão da correia e rolamento na próxima parada.
             </div>
           </div>
         </div>
-        <p class="vib-demo-leg">Como a IA decide: aprende · compara · localiza · avisa — no app SAFEBOAT</p>
+        <p class="vib-demo-leg">Reprodução da Análise integrada do app SAFEBOAT — a temperatura de cada peça, ao vivo</p>
       </div>
 
       <div class="vib-texto revela">
@@ -648,9 +722,9 @@
           <li>Alertas no mesmo app, junto do VIB e dos demais sensores SAFEBOAT</li>
         </ul>
         <div class="vib-conta">
-          <div><strong>R$ 990<small> por câmera</small></strong><span>instalada · oferta de lançamento (tabela R$ 1.190)</span></div>
-          <div class="vib-vs" aria-hidden="true">+</div>
-          <div><strong>R$ 49,90<small>/mês</small></strong><span>pela 1ª câmera · + R$ 25/mês por câmera a mais · no anual, paga 10 e leva 12</span></div>
+          <div><strong>768 pontos</strong><span>de temperatura medidos por câmera</span></div>
+          <div class="vib-vs" aria-hidden="true">·</div>
+          <div><strong>4 vezes<small> por segundo</small></strong><span>a casa de máquinas inteira, 24 horas por dia</span></div>
         </div>
         <div class="vib-pioneiro">
           <span class="vib-pioneiro-selo">Lançamento</span>

@@ -53,55 +53,38 @@ if (!semAnimacao && numeros.length) {
   numeros.forEach((el) => contador.observe(el));
 }
 
-// Demo VIB: reprodução da interface real de saúde do motor do app
-// (anel 0–100, faróis por sistema, tendência e Assistente VIB).
-// Quando o telefone entra na tela: o anel enche até 92, os faróis
-// aparecem em sequência, a linha de tendência se desenha e a análise
-// do assistente surge por último — como o app carregando de verdade.
-const vibRing = document.getElementById("vibRingArc");
-if (vibRing && !semAnimacao) {
-  const CIRC = 283;                       // 2πr do anel (r=45)
-  const saudeEl = document.getElementById("vibSaude");
-  const linha = document.getElementById("vibLinha");
-  const ponta = document.getElementById("vibPonta");
-  const compr = linha.getTotalLength();
-
-  // estado inicial: tudo zerado até o telefone aparecer
-  vibRing.setAttribute("stroke-dasharray", "0 " + CIRC);
-  saudeEl.textContent = "0";
-  linha.style.strokeDasharray = compr;
-  linha.style.strokeDashoffset = compr;
-  ponta.style.opacity = "0";
-
-  const rodar = () => {
-    const t0 = performance.now();
-    const DUR = 1400;
-    const anel = (agora) => {
-      const t = Math.min((agora - t0) / DUR, 1);
-      const s = 1 - Math.pow(1 - t, 3);
-      vibRing.setAttribute("stroke-dasharray", (92 / 100) * CIRC * s + " " + CIRC);
-      saudeEl.textContent = Math.round(92 * s);
-      if (t < 1) requestAnimationFrame(anel);
-    };
-    requestAnimationFrame(anel);
-    document.querySelectorAll(".vib-chip").forEach((c, i) =>
-      setTimeout(() => c.classList.add("in"), 500 + i * 180));
-    setTimeout(() => {
-      linha.style.transition = "stroke-dashoffset 1.5s ease-out";
-      linha.style.strokeDashoffset = "0";
-      setTimeout(() => (ponta.style.opacity = "1"), 1400);
-    }, 900);
-    setTimeout(() => document.getElementById("vibMsg").classList.add("in"), 2400);
+// Demos do app (VIB · Saúde dos motores e térmica · Análise integrada):
+// quando cada telefone entra na tela, as peças aparecem em sequência e a
+// análise do assistente surge por último — como o app carregando de verdade.
+document.querySelectorAll(".vib-fone").forEach((fone) => {
+  const pecas = fone.querySelectorAll(".vib-peca");
+  const msg = fone.querySelector(".vib-msg");
+  const mostra = (lento) => {
+    pecas.forEach((c, i) => (lento ? setTimeout(() => c.classList.add("in"), 400 + i * 180) : c.classList.add("in")));
+    if (msg) lento ? setTimeout(() => msg.classList.add("in"), 600 + pecas.length * 180) : msg.classList.add("in");
   };
-
+  if (semAnimacao || !("IntersectionObserver" in window)) return mostra(false);
   const gatilho = new IntersectionObserver((es) => {
-    if (es.some((e) => e.isIntersecting)) { rodar(); gatilho.disconnect(); }
-  }, { threshold: 0.45 });
-  gatilho.observe(document.querySelector(".vib-fone"));
-} else if (vibRing) {
-  document.querySelectorAll(".vib-chip").forEach((c) => c.classList.add("in"));
-  document.getElementById("vibMsg").classList.add("in");
-}
+    if (es.some((e) => e.isIntersecting)) { mostra(true); gatilho.disconnect(); }
+  }, { threshold: 0.3 });
+  gatilho.observe(fone);
+});
+
+// Vídeos "SAFEBOAT Explicado": fora do português toca a versão em inglês;
+// e só um vídeo toca por vez.
+(() => {
+  let idioma = "pt";
+  try { idioma = localStorage.getItem("sb-lang") || "pt"; } catch (e) {}
+  idioma = new URLSearchParams(location.search).get("lang") || idioma;   // ?lang= tem prioridade (como no i18n.js)
+  const videos = Array.from(document.querySelectorAll(".vib-video video"));
+  videos.forEach((v) => {
+    if (idioma !== "pt" && v.dataset.en) {
+      v.poster = v.dataset.capaEn || v.poster;
+      v.src = v.dataset.en;
+    }
+    v.addEventListener("play", () => videos.forEach((o) => o !== v && o.pause()));
+  });
+})();
 
 // Scrollspy: marca no menu o capítulo que está na tela
 const espiaLinks = Array.from(document.querySelectorAll('#menu a[href^="#"]'));
