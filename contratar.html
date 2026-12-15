@@ -20,6 +20,9 @@
   <script src="i18n.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   <script src="contratar-pagamentos.js"></script>
+  <script type="importmap">
+  { "imports": { "three": "./montador/three.module.min.js", "three/addons/geometries/RoundedBoxGeometry.js": "./montador/RoundedBoxGeometry.js" } }
+  </script>
   <style>
     /* ─── Landing de autocontratação (lp-) ─── */
     .hero-lp { padding-bottom: 90px; }
@@ -181,6 +184,7 @@
     .lp-faq details[open] summary::after { content: "–"; }
     .lp-faq p { font-size: 0.9rem; color: var(--cinza-texto); padding-bottom: 18px; }
   </style>
+  <link rel="stylesheet" href="montador/montador.css">
 </head>
 <body>
 
@@ -229,7 +233,17 @@
 <!-- ══════════ WIZARD ══════════ -->
 <section class="secao secao-neblina" id="montar">
   <div class="contentor">
-    <div class="lp-wiz" id="lpWiz">
+    <div class="lp-wiz" id="lpWiz" data-passo="1">
+      <!-- Cena 3D: o barco se abre e recebe cada equipamento escolhido -->
+      <div class="lp-col-palco">
+        <div class="lp-palco" id="lpPalco">
+          <img class="lp-poster" src="montador/img/poster-barco.webp" alt="" width="1100" height="825">
+          <canvas id="lpCena" role="img" aria-label="Barco em 3D mostrando onde cada equipamento SAFEBOAT é instalado"></canvas>
+          <div class="lp-rotulos" id="lpRotulos" aria-hidden="true"></div>
+          <p class="lp-dica" id="lpDica" aria-hidden="true">Arraste para girar</p>
+        </div>
+      </div>
+      <div class="lp-painel">
       <div class="lp-passos" id="lpPassos"><span class="on"></span><span></span><span></span><span></span></div>
       <div class="lp-total" id="lpTotais"></div>
 
@@ -238,6 +252,13 @@
         <p class="lp-etapa-titulo">Passo 1 de 4 · Sua embarcação</p>
         <h3>Como é o motor do seu barco?</h3>
         <p class="lp-ajuda" id="lpP1Ajuda">Se não souber, escolha “Não sei dizer”. Nossa equipe confirma na instalação.</p>
+        <div class="lp-motores">
+          <b id="lpMotoresT">Quantos motores?</b>
+          <div class="lp-seg" id="lpMotores" role="group" aria-labelledby="lpMotoresT">
+            <button type="button" data-n="1" aria-pressed="false">1 motor</button>
+            <button type="button" data-n="2" aria-pressed="false">2 ou mais</button>
+          </div>
+        </div>
         <div class="lp-opcoes" id="lpRede">
           <button class="lp-opcao" data-sel="mecanico" type="button">
             <b>Meu motor é mecânico</b>
@@ -272,38 +293,53 @@
         <h3>Quer ampliar a proteção?</h3>
         <p class="lp-ajuda" id="lpOpcAjuda">Todos são opcionais — o kit base já monitora segurança, baterias e casa de máquinas.</p>
 
-        <div class="lp-add">
-          <div class="lp-add-info">
-            <b>Sensor de consumo de bateria</b>
-            <small>O kit base já mostra a tensão das baterias. Este sensor acrescenta a medição de corrente (consumo). + R$ 400 na ativação.</small>
-          </div>
-          <span class="lp-tgl"><input type="checkbox" id="lpBateria"><i></i></span>
+        <p class="lp-sub">Já incluído no seu kit</p>
+        <div class="lp-kit3d" id="lpKit3d"></div>
+        <div class="lp-monitora">
+          <span>A central também monitora</span>
+          <button type="button" data-ver="energia" aria-pressed="false">Baterias e chave geral</button>
+          <button type="button" data-ver="bomba" aria-pressed="false">Bomba de porão</button>
+          <button type="button" data-ver="ambiente" aria-pressed="false">Temperatura e umidade</button>
+          <button type="button" data-ver="gps" aria-pressed="false">Posição por GPS</button>
         </div>
-
-        <div class="lp-add">
-          <div class="lp-add-info">
-            <b>Câmeras Wi-Fi Full HD</b>
-            <small>Veja o barco ao vivo pelo app. + R$ 472,93 por câmera na ativação e + R$ 299/ano (ou R$ 29,90/mês) cada. Requer internet a bordo (ex.: Starlink).</small>
-          </div>
-          <span class="lp-step"><button type="button" data-menos="cams">−</button><output id="lpCams">0</output><button type="button" data-mais="cams">+</button></span>
-        </div>
-
-        <div class="lp-add">
+        <p class="lp-kit3d-faz" id="lpKitFaz" aria-live="polite" hidden></p>
+        <p class="lp-sub">Acrescente se quiser</p>
+        <div class="lp-add" data-x="vibs">
+          <button type="button" class="lp-mini" data-peca="vib" aria-label="Ver de perto"><img src="montador/img/vib.webp" alt="" width="76" height="76"></button>
           <div class="lp-add-info">
             <b>VIB · manutenção preditiva do motor</b>
             <small>Sensor de vibração com IA que percebe desalinhamento e desgaste antes da falha. + R$ 600 por motor na ativação e + R$ 499/ano (ou R$ 49,90/mês) por motor.</small>
             <span class="lp-recom" id="lpVibRecom">★ Recomendado para motor mecânico — é a telemetria preditiva do seu motor</span>
           </div>
-          <span class="lp-step"><button type="button" data-menos="vibs">−</button><output id="lpVibs">0</output><button type="button" data-mais="vibs">+</button></span>
+          <button type="button" class="lp-mais1" data-mais="vibs">Adicionar</button>
+          <span class="lp-step" hidden><button type="button" data-menos="vibs" aria-label="Tirar">−</button><output id="lpVibs">0</output><button type="button" data-mais="vibs" aria-label="Adicionar mais">+</button></span>
         </div>
-
-        <div class="lp-add">
+        <div class="lp-add" data-x="terms">
+          <button type="button" class="lp-mini" data-peca="termica" aria-label="Ver de perto"><img src="montador/img/termica.webp" alt="" width="76" height="76"></button>
           <div class="lp-add-info">
             <b>Câmera térmica com IA · vê o calor antes do fogo</b>
             <small>Olha a praça de máquinas 24 h; a IA aprende a temperatura normal de cada equipamento e avisa no app quando algo esquenta fora do padrão. + R$ 990 por câmera na ativação (lançamento) · + R$ 499/ano (ou R$ 49,90/mês) pela 1ª e + R$ 250/ano (ou R$ 25/mês) por câmera a mais. Requer 12 V e Wi-Fi a bordo. Dois motores: quatro câmeras.</small>
             <span class="lp-recom" id="lpTermRecom">★ Recomendado para motor de centro e casa de máquinas fechada</span>
           </div>
-          <span class="lp-step"><button type="button" data-menos="terms">−</button><output id="lpTerms">0</output><button type="button" data-mais="terms">+</button></span>
+          <button type="button" class="lp-mais1" data-mais="terms">Adicionar</button>
+          <span class="lp-step" hidden><button type="button" data-menos="terms" aria-label="Tirar">−</button><output id="lpTerms">0</output><button type="button" data-mais="terms" aria-label="Adicionar mais">+</button></span>
+        </div>
+        <div class="lp-add" data-x="cams">
+          <button type="button" class="lp-mini" data-peca="camera" aria-label="Ver de perto"><img src="montador/img/camera.webp" alt="" width="76" height="76"></button>
+          <div class="lp-add-info">
+            <b>Câmeras Wi-Fi Full HD</b>
+            <small>Veja o barco ao vivo pelo app. + R$ 472,93 por câmera na ativação e + R$ 299/ano (ou R$ 29,90/mês) cada. Requer internet a bordo (ex.: Starlink).</small>
+          </div>
+          <button type="button" class="lp-mais1" data-mais="cams">Adicionar</button>
+          <span class="lp-step" hidden><button type="button" data-menos="cams" aria-label="Tirar">−</button><output id="lpCams">0</output><button type="button" data-mais="cams" aria-label="Adicionar mais">+</button></span>
+        </div>
+        <div class="lp-add" data-x="bateria">
+          <button type="button" class="lp-mini" data-peca="bateria" aria-label="Ver de perto"><img src="montador/img/bateria.webp" alt="" width="76" height="76"></button>
+          <div class="lp-add-info">
+            <b>Sensor de consumo de bateria</b>
+            <small>O kit base já mostra a tensão das baterias. Este sensor acrescenta a medição de corrente (consumo). + R$ 400 na ativação.</small>
+          </div>
+          <span class="lp-tgl"><input type="checkbox" id="lpBateria" aria-label="Sensor de consumo de bateria"><i></i></span>
         </div>
 
         <div class="lp-nav">
@@ -393,6 +429,7 @@
       </div>
 
       <p class="lp-especialista" id="lpEspecialista">Preferir montar com a gente? <a href="https://wa.me/5548991400063?text=Ol%C3%A1!%20Estou%20montando%20meu%20plano%20no%20site%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Falar com um especialista no WhatsApp</a> — sem compromisso.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -475,17 +512,17 @@ const REDES = {
     kit: ['Central SAFEBOAT', 'Sensor de fumaça', 'Conversor J1939-NMEA', 'Cabo NMEA', 'Sensor de alagamento', 'Sirene de alarme'] },
 };
 const KIT_IMGS = {
-  'Central SAFEBOAT': 'img/eq/eq-central.jpg',
-  'Sensor de fumaça': 'img/eq/eq-fumaca.jpg',
-  'Sensor de alagamento': 'img/eq/eq-alagamento.jpg',
+  'Central SAFEBOAT': 'montador/img/central.webp',
+  'Sensor de fumaça': 'montador/img/fumaca.webp',
+  'Sensor de alagamento': 'montador/img/alagamento.webp',
   'Sirene de alarme': 'img/eq/eq-sirene.svg',
-  'T NMEA': 'img/eq/eq-t-nmea.jpg',
+  'T NMEA': 'montador/img/nmea.webp',
   'Cabo NMEA': 'img/eq/eq-cabo-nmea.jpg',
-  'Conversor J1939-NMEA': 'img/eq/eq-conversor.jpg',
-  'Sensor de consumo de bateria': 'img/eq/eq-bateria.jpg',
-  'Câmera Wi-Fi Full HD': 'img/eq/eq-camera.png',
-  'VIB — sensor de vibração': 'img/eq/eq-vib.png',
-  'Câmera térmica com IA': 'img/eq/eq-termica.jpg',
+  'Conversor J1939-NMEA': 'montador/img/conversor.webp',
+  'Sensor de consumo de bateria': 'montador/img/bateria.webp',
+  'Câmera Wi-Fi Full HD': 'montador/img/camera.webp',
+  'VIB — sensor de vibração': 'montador/img/vib.webp',
+  'Câmera térmica com IA': 'montador/img/termica.webp',
 };
 const BATERIA = 400;
 const CAMERA = { impl: 472.93, mensal: 29.90, anual: 299.00 };
@@ -518,7 +555,7 @@ const SEL_LABEL = {
   can: 'Motor eletrônico sem dados na tela (rede CAN + conversor)',
   naosei: 'Kit base — rede a confirmar na instalação',
 };
-const st = { sel: '', rede: 'nenhuma', naosei: false, motor: '', bateria: false, cams: 0, vibs: 0, terms: 0, plano: 'mensal', inst: 'SB' };
+const st = { sel: '', rede: 'nenhuma', naosei: false, motor: '', motores: 0, bateria: false, cams: 0, vibs: 0, terms: 0, plano: 'mensal', inst: 'SB' };
 /* aplicar pré-seleções vindas do link (definidas mais abaixo, junto do parse da URL) */
 const $ = (s) => document.querySelector(s);
 const fmt = (v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -572,19 +609,127 @@ const kitAtual = () => {
 let passo = 1;
 function irPara(n) {
   passo = n;
+  $('#lpWiz').dataset.passo = n;
   document.querySelectorAll('.lp-p').forEach((el) => (el.hidden = Number(el.dataset.p) !== n));
   document.querySelectorAll('#lpPassos span').forEach((el, i) => el.classList.toggle('on', i < Math.min(n, 4)));
   /* Totais visíveis desde o passo 1, para a oferta aparecer junto com o kit */
   $('#lpTotais').style.display = (n >= 1 && n <= 4) ? 'flex' : 'none';
   $('#lpEspecialista').style.display = n === 5 ? 'none' : 'block';
-  if (n === 4) { montarResumo(); setTimeout(() => $('#lpNome').focus(), 150); }
+  porTotais();
+  if (n === 4) montarResumo();
   render();
+  verPeca(null);
+  focar();
   if (typeof enviarParcial === 'function') enviarParcial(); // rascunho acompanha o avanço
   $('#lpWiz').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 document.querySelectorAll('[data-vai]').forEach((b) => b.addEventListener('click', () => irPara(Number(b.dataset.vai))));
 
+/* os totais andam junto com os botões do passo, sempre à vista */
+function porTotais() {
+  const nav = document.querySelector('.lp-p[data-p="' + passo + '"] .lp-nav');
+  if (nav) nav.prepend($('#lpTotais'));
+}
+
+/* ── cena 3D (montador/barco3d.js) ──
+   Só enfeita e explica: se o navegador não tiver WebGL ou o módulo falhar,
+   fica a imagem do barco e o montador funciona igual. */
+let barco = null, peca = null, focoT = 0;
+const FOCO_EXTRA = { vibs: 'vib', terms: 'termica', cams: 'camera', bateria: 'bateria' };
+const focoDoPasso = () => passo === 1 ? (st.sel ? 'motor' : 'fora') : passo === 2 ? 'maquinas' : 'tudo';
+function focar(f) {
+  clearTimeout(focoT);
+  if (!barco) return;
+  barco.focar(f || focoDoPasso());
+  if (f) focoT = setTimeout(() => focar(), 6500);   // mostra a novidade e volta à vista do passo
+}
+function sync3d() {
+  if (!barco) return;
+  barco.set({
+    aberto: !!st.sel, rede: st.rede, motores: st.motores || 1, kit: passo >= 2,
+    bateria: st.bateria, vibs: st.vibs, terms: st.terms, cams: st.cams,
+  });
+}
+function carregarCena() {
+  import('./montador/barco3d.js').then((m) => {
+    barco = m.criarBarco($('#lpCena'), $('#lpRotulos'), { cor: '#BFD8FF', traduz: (t) => (window.SB_DICT && window.SB_DICT[t]) || t });
+    $('#lpPalco').classList.add('viva');
+    sync3d(); focar();
+  }).catch((e) => console.warn('Cena 3D indisponível', e));
+}
+/* 3D só é baixado quando o montador está chegando à tela */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => {
+    if (es.some((e) => e.isIntersecting)) { io.disconnect(); carregarCena(); }
+  }, { rootMargin: '700px' });
+  io.observe($('#lpWiz'));
+} else carregarCena();
+$('#lpCena').addEventListener('pointerdown', () => $('#lpDica').classList.add('fora'), { once: true });
+
+/* ver de perto: a peça vem para a frente da câmera; outro toque guarda */
+const KIT3D = {
+  'Central SAFEBOAT': ['central', 'montador/img/central.webp', 'Central', 'Recebe todos os sensores e fala pela rede celular, sem depender do Wi-Fi da marina.'],
+  'Sensor de fumaça': ['fumaca', 'montador/img/fumaca.webp', 'Fumaça', 'Vai no teto da casa de máquinas, porque a fumaça sobe. O alerta é imediato.'],
+  'Sensor de alagamento': ['alagamento', 'montador/img/alagamento.webp', 'Alagamento', 'Fica no porão, um palmo acima do fundo, e avisa quando a água sobe.'],
+  'Sirene de alarme': ['sirene', 'img/eq/eq-sirene.svg', 'Sirene', 'Soa a bordo quando um alarme dispara.'],
+  'T NMEA': ['nmea', 'montador/img/nmea.webp', 'Leitor NMEA', 'Vai na rede NMEA do barco e envia os dados do motor sem fio para a central.'],
+  'Conversor J1939-NMEA': ['conversor', 'montador/img/conversor.webp', 'Conversor', 'Vai no conector J1939 do motor e envia a telemetria sem fio para a central.'],
+};
+/* sem equipamento novo: a central lê a bomba do barco, mede o ambiente e recebe a posição da antena de GPS */
+const MONITORA = {
+  energia: ['energia', 'A central lê a tensão de todos os bancos de bateria e avisa se a chave geral está ligada.'],
+  bomba: ['porao', 'A central fica ligada à bomba de porão e mostra cada acionamento no aplicativo.'],
+  ambiente: ['central', 'A própria central mede a temperatura e a umidade da casa de máquinas, 24 horas por dia.'],
+  gps: ['gps', 'A antena leva o GPS e o sinal de celular da central. Você vê a posição do barco em tempo real, com alarme de âncora.'],
+};
+function marcarMonitora(id) {
+  document.querySelectorAll('[data-ver]').forEach((b) => {
+    b.classList.toggle('on', b.dataset.ver === id);
+    b.setAttribute('aria-pressed', String(b.dataset.ver === id));
+  });
+}
+function verPeca(id) {
+  marcarMonitora(null);
+  peca = id;
+  if (barco) barco.previa(id);
+  document.querySelectorAll('[data-peca]').forEach((b) => {
+    b.classList.toggle('on', b.dataset.peca === id);
+    b.setAttribute('aria-pressed', String(b.dataset.peca === id));
+  });
+  const k = Object.values(KIT3D).find((v) => v[0] === id);
+  $('#lpKitFaz').hidden = !k;
+  $('#lpKitFaz').textContent = k ? k[3] : '';
+}
+$('.lp-p[data-p="2"]').addEventListener('click', (e) => {
+  const m = e.target.closest('[data-ver]');
+  if (m) {
+    const id = m.classList.contains('on') ? null : m.dataset.ver;
+    verPeca(null);
+    marcarMonitora(id);
+    if (id) { $('#lpKitFaz').textContent = MONITORA[id][1]; $('#lpKitFaz').hidden = false; }
+    focar(id ? MONITORA[id][0] : '');
+    return;
+  }
+  const b = e.target.closest('[data-peca]');
+  if (b) verPeca(peca === b.dataset.peca ? null : b.dataset.peca);
+});
+let kitPintado = '';
+function pintarKit() {
+  if (kitPintado === st.rede) return;
+  kitPintado = st.rede;
+  $('#lpKit3d').innerHTML = REDES[st.rede].kit.filter((n) => KIT3D[n]).map((n) => {
+    const k = KIT3D[n];
+    return '<button type="button" data-peca="' + k[0] + '" aria-pressed="false"><img src="' + k[1] + '" alt="" width="64" height="64"><span>' + k[2] + '</span></button>';
+  }).join('');
+}
+
 /* ── passo 1: motor ── */
+$('#lpMotores').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  st.motores = Number(b.dataset.n);
+  document.querySelectorAll('#lpMotores button').forEach((x) => { x.classList.toggle('sel', x === b); x.setAttribute('aria-pressed', String(x === b)); });
+  render();
+});
 $('#lpRede').addEventListener('click', (e) => {
   const b = e.target.closest('.lp-opcao'); if (!b) return;
   document.querySelectorAll('#lpRede .lp-opcao').forEach((x) => x.classList.remove('sel'));
@@ -596,6 +741,7 @@ $('#lpRede').addEventListener('click', (e) => {
   if (st.sel === 'can') $('#lpMotor').focus();
   $('#lpErro1').style.display = 'none';
   render();
+  focar();
 });
 $('#lpMotor').addEventListener('input', (e) => { st.motor = e.target.value.trim(); });
 $('#lpP1Avanca').addEventListener('click', () => {
@@ -616,11 +762,18 @@ $('#lpP1Avanca').addEventListener('click', () => {
 });
 
 /* ── passo 2: opcionais ── */
-$('#lpBateria').addEventListener('change', (e) => { st.bateria = e.target.checked; render(); });
+$('#lpBateria').addEventListener('change', (e) => { st.bateria = e.target.checked; render(); verPeca(null); focar(st.bateria ? 'bateria' : ''); });
 document.querySelectorAll('[data-mais],[data-menos]').forEach((b) => b.addEventListener('click', () => {
-  const k = b.dataset.mais || b.dataset.menos;
+  const k = b.dataset.mais || b.dataset.menos, antes = st[k];
   st[k] = Math.max(0, Math.min(k === 'terms' ? 6 : 3, st[k] + (b.dataset.mais ? 1 : -1)));
   render();
+  if (st[k] === antes) return;
+  verPeca(null);
+  focar(FOCO_EXTRA[k]);
+  /* "Adicionar" vira o contador (e vice-versa): o foco do teclado acompanha */
+  const cartao = b.closest('.lp-add');
+  if (!antes) cartao.querySelector('.lp-step [data-mais]').focus({ preventScroll: true });
+  else if (!st[k]) cartao.querySelector('.lp-mais1').focus({ preventScroll: true });
 }));
 
 /* ── passo 3: instalação ── */
@@ -646,6 +799,13 @@ function render() {
   $('#lpCams').textContent = st.cams;
   $('#lpVibs').textContent = st.vibs;
   $('#lpTerms').textContent = st.terms;
+  document.querySelectorAll('.lp-add[data-x]').forEach((el) => {
+    const v = Number(st[el.dataset.x]), mais1 = el.querySelector('.lp-mais1');
+    el.classList.toggle('on', v > 0);
+    if (mais1) { mais1.hidden = v > 0; el.querySelector('.lp-step').hidden = !v; }
+  });
+  pintarKit();
+  sync3d();
   $('#lpVibRecom').style.display = st.sel === 'mecanico' ? 'block' : 'none';
   $('#lpPvMensal').textContent = fmt(assinatura('mensal')) + '/mês';
   $('#lpPvAnual').textContent = fmt(assinatura('anual')) + '/ano';
@@ -793,6 +953,7 @@ function resumoTexto() {
     (propostaRef ? '\nProposta Nº ' + String(propostaRef.numero).padStart(4, '0') : '') +
     '\nMotor: ' + SEL_LABEL[st.sel] + (st.sel === 'can' && st.motor ? ' — ' + st.motor : '') +
     (st.naosei ? ' (não soube informar — confirmar na instalação)' : '') +
+    (st.motores ? '\nMotores: ' + (st.motores > 1 ? '2 ou mais' : '1') : '') +
     '\nKit: ' + kitAtual().join(', ') +
     '\nAtivação (hardware em comodato): ' + fmt(implTotal()) +
     '\nInstalação: ' + (st.inst === 'SB' ? 'instaladores SAFEBOAT — ' + fmt(instTotal()) : 'instalador próprio do cliente (kit enviado)') +
@@ -1017,6 +1178,7 @@ function montarFechamento(nome) {
 }
 
 render();
+porTotais();
 </script>
 </body>
 </html>
