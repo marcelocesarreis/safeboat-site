@@ -249,12 +249,15 @@ function lugar(id, i, st) {
     case 'camera': return [
       { p: [-1.45, 3.9, 0.95], r: [0, -0.75, 0], e: 0.62 }, { p: [1.15, 3.86, 1.05], r: [0, 0.35, 0], e: 0.56 },
       { p: [-4.75, 1.82, -0.78], r: [0, 0.35, 0], e: 0.48 }, { p: [1.9, 3.9, -0.4], r: [0, 1.2, 0], e: 0.56 }][i];
+    case 'presenca': return [   // embaixo da capota, olhando para o cockpit; fala sem fio com a central
+      { p: [-0.85, 3.8, 0.75], r: [0.3, -0.35, 0], e: 0.56 }, { p: [-1.2, 3.8, -0.2], r: [0.3, -0.45, 0], e: 0.54 },
+      { p: [-0.55, 3.8, -0.95], r: [0.3, -0.3, 0], e: 0.54 }, { p: [1.45, 3.8, 0.35], r: [0.3, 0.6, 0], e: 0.54 }][i];
   }
 }
 /* o cabo corre encostado no forro, nunca atrás dele */
 const naParede = ([x, y, z]) => [x, y, Math.max(z, -(wAt(x, lim(y / Dh(x), 0.02)) - 0.15))];
-const NOMES = { central: 'Central', fumaca: 'Fumaça', sirene: 'Sirene', alagamento: 'Alagamento', rede: 'Leitor NMEA', bateria: 'Consumo de bateria', vib: 'VIB', termica: 'Câmera térmica', camera: 'Câmera ao vivo', bomba: 'Bomba de porão', ambiente: 'Temperatura e umidade', gps: 'Antena de GPS', baterias: 'Baterias', chave: 'Chave geral', receptor: 'Receptor sem fio' };
-const MAX = { central: 1, fumaca: 1, sirene: 1, alagamento: 1, rede: 1, bateria: 1, vib: 3, termica: 6, camera: 4 };
+const NOMES = { central: 'Central', fumaca: 'Fumaça', sirene: 'Sirene', alagamento: 'Alagamento', rede: 'Leitor NMEA', bateria: 'Consumo de bateria', vib: 'VIB', termica: 'Câmera térmica', camera: 'Câmera ao vivo', presenca: 'Sensor de presença', bomba: 'Bomba de porão', ambiente: 'Temperatura e umidade', gps: 'Antena de GPS', baterias: 'Baterias', chave: 'Chave geral', receptor: 'Receptor sem fio' };
+const MAX = { central: 1, fumaca: 1, sirene: 1, alagamento: 1, rede: 1, bateria: 1, vib: 3, termica: 6, camera: 4, presenca: 4 };
 /* pose de apresentação: inclinação e tamanho relativo quando a peça está em destaque */
 const POSE = { vib: { x: 0.62, dy: -0.5 }, termica: { x: -0.12, dy: 0.42, dz: -0.3, g: 0.95 }, camera: { x: 0.12, dy: 0.36, y: -0.5 }, alagamento: { x: 0.45, dy: -0.2, g: 0.95 }, fumaca: { x: 0.1 }, central: { x: 0.08, dy: 0.05 } };
 
@@ -272,6 +275,7 @@ const QUADROS = {
   gps: { a: [-3.95, 1.5, -1.1], l: 1.9, h: 1.0, th: 0.1, ph: 1.4 },
   energia: { a: [-3.5, 1.15, -0.9], l: 1.75, h: 1.0, th: 0.12, ph: 1.32 },
   camera: { a: [-0.1, 3.0, 0.2], l: 3.1, h: 1.7, th: -0.28, ph: 1.4 },
+  presenca: { a: [-0.75, 3.25, 0.1], l: 2.5, h: 1.4, th: -0.12, ph: 1.5 },
 };
 
 export function criarBarco(canvas, rotulosEl, { cor = VERDE, traduz = (t) => t } = {}) {
@@ -327,7 +331,7 @@ export function criarBarco(canvas, rotulosEl, { cor = VERDE, traduz = (t) => t }
     const v = { id, i, g, on: false, fase: 'fora', t: 0, espera: 0, cabo: null, arco: null, desde: -9 };
     vagas.push(v);
   }
-  const st = { aberto: false, rede: 'nenhuma', motores: 1, kit: false, bateria: false, vibs: 0, terms: 0, cams: 0 };
+  const st = { aberto: false, rede: 'nenhuma', motores: 1, kit: false, bateria: false, vibs: 0, terms: 0, cams: 0, pres: 0 };
   let previa = null, foco = 'fora', agoraS = 0, mEntra2 = 0, camIdx = {};
 
   /* o que a central monitora sem equipamento novo: a bomba de porão do próprio barco (por cabo)
@@ -375,12 +379,12 @@ export function criarBarco(canvas, rotulosEl, { cor = VERDE, traduz = (t) => t }
   }
   function ligarCabo(v) {
     const l = lugar(v.id, v.i, st);
-    if (v.id === 'central') return;
+    if (v.id === 'central' || st.semCentral) return;   // Somente VIB: não há central a bordo para ligar
     if (l.cabo) {
       v.cabo ||= mkCabo(); const c = new THREE.CatmullRomCurve3([...l.cabo, NA_CENTRAL].map(naParede).map(V3), false, 'centripetal');
       v.cabo.geometry.dispose(); v.cabo.geometry = new THREE.TubeGeometry(c, 60, 0.017, 7); v.cabo.userData.u.uCresce.value = 0; v.cabo.visible = true;
     } else {
-      v.arco ||= mkArco(); const a = V3(l.p).add(new THREE.Vector3(0, v.id === 'vib' ? 0.36 : -0.12, 0)), b = v.id === 'rede' ? V3([-2.24, 0.9, -0.98]) : V3(CENTRAL).add(new THREE.Vector3(0, 0.1, 0.12)), m = a.clone().lerp(b, 0.5); m.y = Math.max(a.y, b.y) + (v.id === 'camera' ? 0.1 : 0.25); m.z += 0.25;
+      v.arco ||= mkArco(); const a = V3(l.p).add(new THREE.Vector3(0, v.id === 'vib' ? 0.36 : -0.12, 0)), b = v.id === 'rede' ? V3([-2.24, 0.9, -0.98]) : V3(CENTRAL).add(new THREE.Vector3(0, 0.1, 0.12)), m = a.clone().lerp(b, 0.5); m.y = Math.max(a.y, b.y) + (v.id === 'camera' || v.id === 'presenca' ? 0.1 : 0.25); m.z += 0.25;
       v.curva = new THREE.QuadraticBezierCurve3(a, m, b); v.arco.visible = true;
     }
   }
@@ -393,7 +397,7 @@ export function criarBarco(canvas, rotulosEl, { cor = VERDE, traduz = (t) => t }
 
   function atualizar() {
     const rede = st.rede === 'nmea' || st.rede === 'can';
-    const q = { central: +st.kit, fumaca: +st.kit, alagamento: +st.kit, sirene: +st.kit, rede: +(st.kit && rede), bateria: +st.bateria, vib: st.vibs, termica: st.terms, camera: st.cams };
+    const q = { central: +st.kit, fumaca: +st.kit, alagamento: +st.kit, sirene: +st.kit, rede: +(st.kit && rede), bateria: +st.bateria, vib: st.vibs, termica: st.terms, camera: st.cams, presenca: st.pres };
     const novas = vagas.filter((v) => !v.on && v.i < q[v.id]).length; let n = 0;
     for (const v of vagas) {
       const on = v.i < q[v.id];
@@ -405,7 +409,7 @@ export function criarBarco(canvas, rotulosEl, { cor = VERDE, traduz = (t) => t }
   /* ---------- rótulos ---------- */
   /* quem vem primeiro ganha o espaço quando dois rótulos se encostam */
   const rot = [vagas[0], ...pontos, ...vagas.slice(1)].map((v) => { const el = document.createElement('div'); el.className = 'rot'; el.innerHTML = '<i></i><span></span>'; rotulosEl.appendChild(el); return { v, el, txt: el.querySelector('span') }; });
-  const MOSTRA = { maquinas: ['central', 'bomba', 'ambiente', 'gps', 'baterias', 'chave', 'fumaca', 'alagamento', 'rede', 'bateria', 'vib', 'termica', 'sirene'], central: ['central', 'ambiente', 'fumaca', 'rede'], vib: ['vib'], motor: ['vib'], termica: ['termica'], bateria: ['bateria'], porao: ['bomba', 'alagamento'], gps: ['gps', 'central'], energia: ['baterias', 'chave', 'central'], camera: ['camera'], tudo: ['central', 'vib', 'termica', 'camera'] };
+  const MOSTRA = { maquinas: ['central', 'bomba', 'ambiente', 'gps', 'baterias', 'chave', 'fumaca', 'alagamento', 'rede', 'bateria', 'vib', 'termica', 'sirene'], central: ['central', 'ambiente', 'fumaca', 'rede'], vib: ['vib'], motor: ['vib'], termica: ['termica'], bateria: ['bateria'], porao: ['bomba', 'alagamento'], gps: ['gps', 'central'], energia: ['baterias', 'chave', 'central'], camera: ['camera'], presenca: ['presenca'], tudo: ['central', 'vib', 'termica', 'camera', 'presenca'] };
   const vt = new THREE.Vector3();
   function posRotulos() {
     const lista = MOSTRA[foco] || [], postos = [];

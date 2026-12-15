@@ -32,7 +32,7 @@ export class Oficina {
 const X90 = [Math.PI / 2, 0, 0], Z90 = [0, 0, Math.PI / 2];
 
 /* ---------- adesivos: logo oficial + textos, desenhados em canvas ---------- */
-const carregar = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+const carregar = (src) => new Promise((ok) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
 const EMBLEMA = carregar(new URL('./img/safeboat-emblema-branco.svg', import.meta.url).href);
 const LOGO = carregar(new URL('./img/safeboat-logo-branco.svg', import.meta.url).href);   // 761 × 127: emblema + palavra
 function adesivo(w, h, pintar) {
@@ -138,6 +138,13 @@ export function criarEquipamentos() {
       o.cil(0.1, 0.1, 0.02, [0, -0.5, 0.38], M.fosco, [Math.PI / 2 + 0.14, 0, 0]).por(new THREE.TorusGeometry(0.1, 0.012, 10, 32), M.aco, [0, -0.5, 0.39], i).por(new THREE.SphereGeometry(0.06, 18, 12), M.vidro, [0, -0.5, 0.37]);
       for (const s of [-1, 1]) { o.cil(0.02, 0.02, 0.01, [s * 0.145, -0.5, 0.382], M.aco, [Math.PI / 2 + 0.14, 0, 0], 14); o.por(new THREE.CapsuleGeometry(0.027, 0.4, 6, 12), M.branco, [s * 0.25, -0.17, -0.08], [0, 0, -s * 0.42]); }
       return o.grupo();
+    },
+    presenca() {   // sensor de presença sem fio: lente à direita, preso pelas costas
+      const o = new Oficina();
+      o.por(placa(1.0, 0.36, 0.3, 0.07, 0.03), M.abs).caixa([0.97, 0.33, 0.04], [0, 0, -0.14], M.abs2, 0.015);
+      o.cil(0.105, 0.115, 0.02, [0.27, 0.02, 0.152], M.abs2, X90, 36).por(new THREE.SphereGeometry(0.088, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), M.vidro, [0.27, 0.02, 0.155], X90);
+      o.por(new THREE.SphereGeometry(0.014, 12, 8), M.led, [0.27, -0.125, 0.15]);
+      const g = o.grupo(); dec(g, 0.54, 0.09, adesivo(761, 127, (c, e, l) => { if (l) c.drawImage(l, 0, 0, 761, 127); }), [-0.17, 0, 0.1515]); return g;
     },
     alagamento() {   // chave de boia: base no chão em y = 0
       const o = new Oficina();
