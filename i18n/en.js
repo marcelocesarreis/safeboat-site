@@ -85,9 +85,14 @@ window.SB_DICT = {
   "Pressão de combustível": "Fuel pressure",
   "Pressão de turbina": "Turbo pressure",
   "Consumo instantâneo e por trajeto": "Instant and per-trip fuel consumption",
-  "Com rede NMEA · CAN": "With NMEA · CAN network",
+  "Motores · CAN": "Engines · CAN",
+  "Com rede NMEA": "With NMEA network",
   "Profundidade": "Depth",
   "Níveis de tanques de combustível e água": "Fuel and water tank levels",
+  "Câmeras e vibração": "Cameras and vibration",
+  "Câmera térmica com IA na casa de máquinas": "AI thermal camera in the engine room",
+  "Vibração dos motores, com o sensor VIB": "Engine vibration, with the VIB sensor",
+  "Câmeras de vigilância com visão noturna": "Surveillance cameras with night vision",
   "Sua embarcação não tem rede NMEA? Nós criamos uma e convertemos os dados dos motores (J1939) — lendo tudo o que estiver a bordo.": "No NMEA network on board? We build one and convert the engine data (J1939) — reading everything your vessel has.",
 
   /* ── aplicativo ── */
